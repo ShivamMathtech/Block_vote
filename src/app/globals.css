@@ -2,25 +2,80 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0b1727;
+  --md-primary: #1565c0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #e3f2fd;
+  --md-on-primary-container: #0b2e6e;
+  --md-secondary: #546e7a;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #e8f1f5;
+  --md-on-secondary-container: #24323a;
+  --md-surface: #ffffff;
+  --md-surface-variant: #f5f7fa;
+  --md-outline: #cbd5e1;
+  --border: #e2e8f0;
+  --elevation-1: 0 1px 2px rgba(2, 6, 23, 0.08), 0 1px 1px rgba(2, 6, 23, 0.06);
+  --elevation-2: 0 2px 6px rgba(2, 6, 23, 0.1), 0 1px 1px rgba(2, 6, 23, 0.06);
+  --elevation-3:
+    0 6px 16px rgba(2, 6, 23, 0.12), 0 2px 2px rgba(2, 6, 23, 0.06);
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--md-surface);
   --color-foreground: var(--foreground);
+  --color-primary: var(--md-primary);
+  --color-primary-600: #0b57cf;
+  --color-primary-50: var(--md-primary-container);
+  --color-muted: var(--md-surface-variant);
+  --color-border: var(--md-outline);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0b1220;
+    --foreground: #e6eaf0;
+    --md-primary: #89b4ff;
+    --md-on-primary: #002a78;
+    --md-primary-container: #0b1730;
+    --md-on-primary-container: #dbe7ff;
+    --md-secondary: #a8c7cf;
+    --md-on-secondary: #0b1720;
+    --md-secondary-container: #0f1b24;
+    --md-on-secondary-container: #d6e4ea;
+    --md-surface: #0b1220;
+    --md-surface-variant: #0e1727;
+    --md-outline: #1f2a3a;
+    --border: #1f2937;
+    --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --elevation-2: 0 4px 10px rgba(0, 0, 0, 0.45);
+    --elevation-3: 0 10px 24px rgba(0, 0, 0, 0.5);
   }
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(
+      60rem 60rem at 10% -10%,
+      var(--md-primary-container),
+      transparent 60%
+    ),
+    radial-gradient(
+      60rem 60rem at 90% -10%,
+      var(--md-primary-container),
+      transparent 60%
+    ),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+@keyframes bv-ripple {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
 }
